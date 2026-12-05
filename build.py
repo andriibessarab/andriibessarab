@@ -129,7 +129,6 @@ def drawing(stats):
 
     y = TABLE_Y
     a(f'<text x="40" y="{y}" class="b">CHARACTERISTICS</text>')
-    a(f'<text x="860" y="{y}" text-anchor="end" class="dim s">T = {dt.date.today()}</text>')
     a(f'<line x1="40" y1="{y + 12}" x2="860" y2="{y + 12}" class="ln"/>')
     a(f'<text x="40" y="{y + 32}" class="dim s">PARAMETER</text><text x="440" y="{y + 32}" class="dim s">SYMBOL</text>'
       f'<text x="620" y="{y + 32}" class="dim s">VALUE</text><text x="760" y="{y + 32}" class="dim s">UNIT</text>')
