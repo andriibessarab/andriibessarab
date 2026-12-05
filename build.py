@@ -7,6 +7,7 @@ links somewhere. Edit SOCIALS / PROJECTS below; everything else is generated.
 """
 
 import datetime as dt
+import hashlib
 import json
 import os
 import sys
@@ -154,14 +155,15 @@ def svg(body, theme, x, y, w, h):
 
 def build(stats):
     body = drawing(stats)
+    v = hashlib.sha1(body.encode()).hexdigest()[:8]  # busts GitHub's image cache
     for theme in THEMES:
         (OUT / theme).mkdir(parents=True, exist_ok=True)
 
     def piece(name, x, y, w, h, link=None):
         for theme in THEMES:
             (OUT / theme / f"{name}.svg").write_text(svg(body, theme, x, y, w, h), encoding="utf-8")
-        html = (f'<picture><source media="(prefers-color-scheme: light)" srcset="assets/light/{name}.svg">'
-                f'<img src="assets/dark/{name}.svg" width="{w / W * 100:.3f}%" align="top"></picture>')
+        html = (f'<picture><source media="(prefers-color-scheme: light)" srcset="assets/light/{name}.svg?v={v}">'
+                f'<img src="assets/dark/{name}.svg?v={v}" width="{w / W * 100:.3f}%" align="top"></picture>')
         return f'<a href="{link}">{html}</a>' if link else html
 
     piece("full", 0, 0, W, H)
