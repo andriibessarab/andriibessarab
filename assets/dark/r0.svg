@@ -30,9 +30,9 @@
   <line x1="40" y1="387" x2="860" y2="387" class="ln"/>
   <text x="40" y="407" class="dim s">PARAMETER</text><text x="440" y="407" class="dim s">SYMBOL</text><text x="620" y="407" class="dim s">VALUE</text><text x="760" y="407" class="dim s">UNIT</text>
   <line x1="40" y1="417" x2="860" y2="417" class="ln"/>
-  <text x="40" y="439">Commits, last 12 months</text><text x="440" y="439" class="dim">N_COMMIT</text><text x="620" y="439" class="acc">1,204</text><text x="760" y="439" class="dim">—</text>
-  <text x="40" y="463">Public repositories</text><text x="440" y="463" class="dim">N_REPO</text><text x="620" y="463" class="acc">24</text><text x="760" y="463" class="dim">—</text>
-  <text x="40" y="487">Lines of code</text><text x="440" y="487" class="dim">LOC</text><text x="620" y="487" class="acc">182,440</text><text x="760" y="487" class="dim">lines</text>
-  <text x="40" y="511">Uptime, on GitHub</text><text x="440" y="511" class="dim">t_UP</text><text x="620" y="511" class="acc">6.3</text><text x="760" y="511" class="dim">years</text>
+  <text x="40" y="439">Commits, last 12 months</text><text x="440" y="439" class="dim">N_COMMIT</text><text x="620" y="439" class="acc">685</text><text x="760" y="439" class="dim">—</text>
+  <text x="40" y="463">Public repositories</text><text x="440" y="463" class="dim">N_REPO</text><text x="620" y="463" class="acc">15</text><text x="760" y="463" class="dim">—</text>
+  <text x="40" y="487">Lines of code</text><text x="440" y="487" class="dim">LOC</text><text x="620" y="487" class="acc">300,859</text><text x="760" y="487" class="dim">lines</text>
+  <text x="40" y="511">Uptime, on GitHub</text><text x="440" y="511" class="dim">t_UP</text><text x="620" y="511" class="acc">6.4</text><text x="760" y="511" class="dim">years</text>
   <line x1="40" y1="527" x2="860" y2="527" class="ln"/>
 </svg>
