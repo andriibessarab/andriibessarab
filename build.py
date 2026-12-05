@@ -155,15 +155,17 @@ def svg(body, theme, x, y, w, h):
 
 def build(stats):
     body = drawing(stats)
-    v = hashlib.sha1(body.encode()).hexdigest()[:8]  # busts GitHub's image cache
+    v = hashlib.sha1(body.encode()).hexdigest()[:8]  # in file names: GitHub's redirect drops query strings
     for theme in THEMES:
         (OUT / theme).mkdir(parents=True, exist_ok=True)
+        for old in (OUT / theme).glob("*.svg"):  # drop last build's files
+            old.unlink()
 
     def piece(name, x, y, w, h, link=None):
         for theme in THEMES:
-            (OUT / theme / f"{name}.svg").write_text(svg(body, theme, x, y, w, h), encoding="utf-8")
-        html = (f'<picture><source media="(prefers-color-scheme: light)" srcset="assets/light/{name}.svg?v={v}">'
-                f'<img src="assets/dark/{name}.svg?v={v}" width="{w / W * 100:.3f}%" align="top"></picture>')
+            (OUT / theme / f"{name}-{v}.svg").write_text(svg(body, theme, x, y, w, h), encoding="utf-8")
+        html = (f'<picture><source media="(prefers-color-scheme: light)" srcset="assets/light/{name}-{v}.svg">'
+                f'<img src="assets/dark/{name}-{v}.svg" width="{w / W * 100:.3f}%" align="top"></picture>')
         return f'<a href="{link}">{html}</a>' if link else html
 
     piece("full", 0, 0, W, H)
