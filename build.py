@@ -39,7 +39,7 @@ OUT = ROOT / "assets"
 
 W = 900            # drawing width
 SCALE = 840 / W    # rendered width on GitHub
-PIN0, STEP = 85, 40
+PIN0, STEP = 85, 45
 N = len(SOCIALS)
 CHIP_TOP = PIN0 - 20
 CHIP_BOT = PIN0 + STEP * (N - 1) + 20
@@ -169,10 +169,10 @@ def build(stats):
     profile = f"https://github.com/{USER}"
     top_h = PIN0 - STEP // 2
     rows_bot = PIN0 + STEP * N - STEP // 2
-    lines = ['<p align="center">', piece("top", 0, 0, W, top_h) + "<br>"]
+    lines = ['<h6 align="center">', piece("top", 0, 0, W, top_h) + "<br>"]
 
     # each pin row is cut in three: socials pin | chip body | projects pin
-    cols = [(0, 330), (330, 240), (570, 330)]
+    cols = [(0, 295), (295, 310), (605, 295)]  # cut in empty space
     for i, ((_, slink), (_, repo)) in enumerate(zip(SOCIALS, PROJECTS)):
         y = PIN0 + STEP * i - STEP // 2
         links = (slink, profile, f"{profile}/{repo}")
@@ -180,7 +180,7 @@ def build(stats):
                              for c, (x, w), link in zip("lcr", cols, links)) + "<br>")
 
     lines.append(piece("bottom", 0, rows_bot, W, H - rows_bot))
-    lines.append("</p>")
+    lines.append("</h6>")
     (ROOT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
