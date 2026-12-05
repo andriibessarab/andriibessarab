@@ -39,7 +39,7 @@ OUT = ROOT / "assets"
 
 W = 900            # drawing width
 SCALE = 840 / W    # rendered width on GitHub
-PIN0, STEP = 80, 30
+PIN0, STEP = 85, 40
 N = len(SOCIALS)
 CHIP_TOP = PIN0 - 20
 CHIP_BOT = PIN0 + STEP * (N - 1) + 20
@@ -162,7 +162,7 @@ def build(stats):
         for theme in THEMES:
             (OUT / theme / f"{name}.svg").write_text(svg(body, theme, x, y, w, h), encoding="utf-8")
         html = (f'<picture><source media="(prefers-color-scheme: light)" srcset="assets/light/{name}.svg">'
-                f'<img src="assets/dark/{name}.svg" width="{w * SCALE:.0f}" align="top"></picture>')
+                f'<img src="assets/dark/{name}.svg" width="{w / W * 100:.3f}%" align="top"></picture>')
         return f'<a href="{link}">{html}</a>' if link else html
 
     piece("full", 0, 0, W, H)
