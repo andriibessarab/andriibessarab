@@ -184,6 +184,8 @@ def build(stats):
 
     lines.append(piece("bottom", 0, rows_bot, W, H - rows_bot))
     lines.append("</h6>")
+    lines.append("")
+    lines.append("![](https://komarev.com/ghpvc/?username=andriibessarab&color=blue)")
     (ROOT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
